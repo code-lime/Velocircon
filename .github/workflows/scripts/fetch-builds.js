@@ -38,15 +38,12 @@ module.exports = async ({ github, context, core }) => {
 
         const buildsJson = await fetchJson(buildsUrl);
         return buildsJson
-            .filter(v => v.channel === 'STABLE')
-            .map(v => {
-                return {
-                    id: `${v.id}`,
-                    version: version,
-                    key: `${version}#${v.id}`,
-                    url: v.downloads['server:default'].url,
-                };
-            });
+            .map(v => ({
+                id: `${v.id}`,
+                version: version,
+                key: `${version}#${v.id}`,
+                url: v.downloads['server:default'].url,
+            }));
     }));
     const builds = versionBuilds.flatMap(v => v);
     core.endGroup();
